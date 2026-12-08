@@ -33,8 +33,7 @@
         "branches": {
           "main": [
             "latest"
-          ],
-          "ci/skill-files": []
+          ]
         },
         "previews": false,
         "sequentially": true

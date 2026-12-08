@@ -18,6 +18,19 @@ permissions:
 
 jobs:
   pipeline:
+    if: github.ref_name != 'ci/skill-files'
     name: Pipeline
     uses: jive-sh/jive/.github/workflows/reusable-pipeline.yml@main
     secrets: inherit
+
+  verify:
+    if: github.ref_name == 'ci/skill-files'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run jive:cicd:build
+      - run: bun run jive:cicd:audit
