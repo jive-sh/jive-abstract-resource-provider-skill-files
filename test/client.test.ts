@@ -6,7 +6,7 @@ import { skillFilesClient } from "../client";
 test("the step client sends its library id and preserves a conditional write conflict", async () => {
   const hash = "a".repeat(64);
   const client = skillFilesClient({ resource: "skills", id: "synced" });
-  const call: Resources.IResources["call"] = (request) => Effect.sync(() => {
+  const call: Resources.IResources["call"] = function* (request) {
     expect(request).toEqual({
       resource: "skills",
       module: "libraries",
@@ -14,7 +14,7 @@ test("the step client sends its library id and preserves a conditional write con
       args: { id: "synced", path: "jive/SKILL.md", text: "new", ifHash: null },
     });
     return { status: "conflict", currentHash: hash };
-  });
+  };
 
   const answer = await Effect.runPromise(Effect.provideService(
     client.writeFile({ path: "jive/SKILL.md", text: "new", ifHash: null }),
