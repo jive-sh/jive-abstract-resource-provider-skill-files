@@ -1,8 +1,8 @@
 {
   "$schema": "./package.schema.json",
   "license": "MIT",
-  "name": "jive-abstract-connector-skill-files",
-  "description": "A Jive provider contract and workflow client for synced skill files.",
+  "name": "jive-abstract-resource-provider-skill-files",
+  "description": "The Jive resource provider for skill files: libraries of synced skills and their files. It declares each resource type with its validators, permissions and functions, and jive-connector-<system> packages implement it.",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
@@ -54,7 +54,7 @@
     }
   },
   "dependencies": {
-    "jive-abstract-connector": "0.9.0"
+    "jive-abstract-connector": "^0.10.0"
   },
   "peerDependencies": {
     "@jive-sh/workflow-platform": "^1.12.0",

@@ -14,6 +14,8 @@ export const skillFiles = defineProvider({
   resourceTypes: {
     library: defineResourceType({
       module: "libraries",
+      label: "Skill libraries",
+      description: "Libraries of synced skills and their files",
       spec: v.object({}),
       resource: v.object({ id: v.string() }),
       changes: v.object({}),
